@@ -1,0 +1,27 @@
+"""
+Mellanox SAI P4 behavioral model — BUILD.bazel added on claude branch.
+
+Migration status: Phase 1 Bazel migration.
+Build type: cmake via rules_foreign_cc
+"""
+
+load("@rules_foreign_cc//foreign_cc:cmake.bzl", "cmake")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "all_srcs",
+    srcs = glob(
+        ["**/*"],
+        exclude = [".git/**", "build/**", "*.o"],
+    ),
+)
+
+cmake(
+    name = "SAI-P4-BM",
+    srcs = [":all_srcs"],
+    lib_source = ":all_srcs",
+    env = {"SOURCE_DATE_EPOCH": "0"},
+    visibility = ["//visibility:public"],
+)
+
